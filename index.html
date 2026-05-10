@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Monmouth App</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <section id="authScreen" class="auth-screen">
+      <div class="auth-card">
+        <div class="brand auth-brand">
+          <img class="brand-logo" src="assets/monmouth-logo.webp" alt="Haberdashers' Monmouth School" />
+          <div>
+            <h1>The Monmouth App</h1>
+            <p>Sign up or log in to message friends and share timetables.</p>
+          </div>
+        </div>
+        <p id="storageStatus" class="status-note" aria-live="polite"></p>
+
+        <div class="auth-columns">
+          <form id="loginForm" class="auth-form">
+            <h2>Log in</h2>
+            <label>
+              Username
+              <input id="loginUsername" type="text" autocomplete="username" required />
+            </label>
+            <label>
+              Password
+              <input id="loginPassword" type="password" autocomplete="current-password" required />
+            </label>
+            <p id="loginMessage" class="form-message" aria-live="polite"></p>
+            <button class="primary-button" type="submit">Log in</button>
+          </form>
+
+          <form id="signupForm" class="auth-form">
+            <h2>Create account</h2>
+            <label>
+              Username
+              <input id="signupUsername" type="text" autocomplete="username" minlength="2" required />
+            </label>
+            <label>
+              Password
+              <input id="signupPassword" type="password" autocomplete="new-password" minlength="4" required />
+            </label>
+            <p id="signupMessage" class="form-message" aria-live="polite"></p>
+            <button class="primary-button" type="submit">Sign up</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <div id="appShell" class="app-shell hidden">
+      <aside class="sidebar" aria-label="Main navigation">
+        <div class="brand">
+          <img class="brand-logo" src="assets/monmouth-logo.webp" alt="Haberdashers' Monmouth School" />
+          <div>
+            <h1>The Monmouth App</h1>
+            <p>Friends, lessons, timetables</p>
+          </div>
+        </div>
+
+        <nav class="nav-tabs" aria-label="Sections">
+          <button class="nav-tab active" data-view="messages" type="button">
+            <span>Messages</span>
+            <small id="messageCount">0</small>
+          </button>
+          <button class="nav-tab" data-view="my-timetable" type="button">
+            <span>My Lessons</span>
+            <small id="lessonCount">0</small>
+          </button>
+          <button class="nav-tab" data-view="friends" type="button">
+            <span>Friends</span>
+            <small id="friendCount">0</small>
+          </button>
+        </nav>
+
+        <section class="mini-panel" aria-label="Today">
+          <div class="section-title">
+            <h2>Today</h2>
+            <span id="todayName"></span>
+          </div>
+          <div id="todayLessons" class="today-list"></div>
+        </section>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Monmouth network</p>
+            <h2 id="viewTitle">Messages</h2>
+          </div>
+          <div class="account-bar">
+            <span id="currentUsername"></span>
+            <button id="logoutButton" class="ghost-button" type="button">Log out</button>
+          </div>
+        </header>
+
+        <section id="messagesView" class="view active" aria-labelledby="messagesHeading">
+          <div class="split-layout">
+            <section class="panel conversations" aria-labelledby="messagesHeading">
+              <div class="section-title">
+                <h2 id="messagesHeading">Messages</h2>
+                <button id="newChatButton" class="icon-button" type="button" title="Start chat">+</button>
+              </div>
+              <div id="conversationList" class="conversation-list"></div>
+            </section>
+
+            <section class="panel chat-panel" aria-label="Selected conversation">
+              <div class="chat-header">
+                <div>
+                  <h3 id="chatFriendName">Select a friend</h3>
+                  <p id="chatFriendMeta">Open a conversation to message them.</p>
+                </div>
+                <button id="viewFriendTimetable" class="secondary-button" type="button">Timetable</button>
+              </div>
+              <div id="chatMessages" class="chat-messages"></div>
+              <form id="messageForm" class="message-form">
+                <input id="messageInput" type="text" autocomplete="off" placeholder="Write a message..." />
+                <button class="primary-button" type="submit">Send</button>
+              </form>
+            </section>
+          </div>
+        </section>
+
+        <section id="myTimetableView" class="view" aria-labelledby="myLessonsHeading">
+          <div class="toolbar">
+            <div>
+              <p class="eyebrow">Your week</p>
+              <h2 id="myLessonsHeading">My Lessons</h2>
+            </div>
+            <button id="addLessonButton" class="primary-button" type="button">Add lesson</button>
+          </div>
+
+          <form id="lessonForm" class="panel form-grid hidden">
+            <label>
+              Lesson
+              <input id="lessonSubject" type="text" placeholder="Maths" required />
+            </label>
+            <label>
+              Day
+              <select id="lessonDay" required>
+                <option>Monday</option>
+                <option>Tuesday</option>
+                <option>Wednesday</option>
+                <option>Thursday</option>
+                <option>Friday</option>
+              </select>
+            </label>
+            <label>
+              Time
+              <input id="lessonTime" type="time" required />
+            </label>
+            <label>
+              Room
+              <input id="lessonRoom" type="text" placeholder="Room 12" required />
+            </label>
+            <label>
+              Teacher
+              <input id="lessonTeacher" type="text" placeholder="Mr Davies" />
+            </label>
+            <div class="form-actions">
+              <button class="secondary-button" id="cancelLesson" type="button">Cancel</button>
+              <button class="primary-button" type="submit">Save lesson</button>
+            </div>
+          </form>
+
+          <div id="myTimetable" class="timetable-grid"></div>
+        </section>
+
+        <section id="friendsView" class="view" aria-labelledby="friendsHeading">
+          <div class="toolbar">
+            <div>
+              <p class="eyebrow">People on the app</p>
+              <h2 id="friendsHeading">Friends</h2>
+            </div>
+            <span class="helper-text">Signed-up users appear here automatically.</span>
+          </div>
+
+          <div id="friendGrid" class="friend-grid"></div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="timetableDialog">
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow">Friend timetable</p>
+          <h2 id="dialogFriendName"></h2>
+        </div>
+        <button id="closeDialog" class="icon-button" type="button" title="Close">x</button>
+      </div>
+      <div id="friendTimetable" class="timetable-grid compact"></div>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
